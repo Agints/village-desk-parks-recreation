@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Village Desk Parks &amp; Recreation Lite</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">PR</div>
+      <div>
+        <h1>Village Desk Parks &amp; Recreation Lite</h1>
+        <p>Open-Source Program Catalog &amp; Facility Availability Calendar</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-view="catalog" role="tab" aria-selected="true">Program Catalog</button>
+        <button class="tab" data-view="facilities" role="tab" aria-selected="false">Facility Calendar</button>
+        <button class="tab" data-view="registrations" role="tab" aria-selected="false">Registration Queue</button>
+      </nav>
+      <a class="btn btn-secondary" href="/api/programs.csv" download>Programs CSV</a>
+      <a class="btn btn-secondary" href="/api/registrations.csv" download>Registrations CSV</a>
+    </div>
+  </header>
+
+  <main class="stage">
+    <section id="view-catalog" class="panel active">
+      <div class="toolbar">
+        <input id="prog-q" type="search" placeholder="Search program code, title, or park..." />
+        <select id="prog-cat" aria-label="Filter by category">
+          <option value="">All Categories</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Code</th>
+              <th>Program</th>
+              <th>Ages</th>
+              <th>Schedule &amp; Location</th>
+              <th>Enrollment</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="catalog-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="view-facilities" class="panel">
+      <div class="split">
+        <div>
+          <h2>Reserve a Facility Slot</h2>
+          <form id="booking-form" class="stack-form">
+            <label>
+              <span>Facility</span>
+              <select name="facility_id" id="booking-facility" required></select>
+            </label>
+            <label>
+              <span>Date</span>
+              <input name="booking_date" id="booking-date" type="date" required />
+            </label>
+            <label>
+              <span>Time Slot</span>
+              <select name="time_slot" id="booking-slot" required></select>
+            </label>
+            <label>
+              <span>Group / Organization</span>
+              <input name="group_name" type="text" required placeholder="e.g., Oakridge Youth Club" />
+            </label>
+            <label>
+              <span>Contact Name</span>
+              <input name="contact_name" type="text" required placeholder="Full name" />
+            </label>
+            <label>
+              <span>Purpose</span>
+              <input name="purpose" type="text" required placeholder="e.g., Practice, Community Meeting" />
+            </label>
+            <button type="submit" class="btn btn-primary">Confirm Reservation</button>
+            <span id="booking-feedback" class="feedback"></span>
+          </form>
+        </div>
+        <div>
+          <h2>Confirmed Facility Bookings</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date &amp; Slot</th>
+                  <th>Facility</th>
+                  <th>Group</th>
+                  <th>Purpose</th>
+                </tr>
+              </thead>
+              <tbody id="bookings-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-registrations" class="panel">
+      <div class="split">
+        <div>
+          <h2>Submit Registration Request</h2>
+          <form id="reg-form" class="stack-form">
+            <label>
+              <span>Program</span>
+              <select name="program_id" id="reg-program" required></select>
+            </label>
+            <label>
+              <span>Participant Name</span>
+              <input name="participant_name" type="text" required placeholder="Participant full name" />
+            </label>
+            <label>
+              <span>Guardian or Primary Contact</span>
+              <input name="guardian_or_contact" type="text" required placeholder="Contact full name" />
+            </label>
+            <label>
+              <span>Contact Email</span>
+              <input name="contact_email" type="email" required placeholder="name@example.org" />
+            </label>
+            <label>
+              <span>Notes</span>
+              <input name="notes" type="text" placeholder="Optional participant notes" />
+            </label>
+            <button type="submit" class="btn btn-primary">Queue Registration</button>
+            <span id="reg-feedback" class="feedback"></span>
+          </form>
+        </div>
+        <div>
+          <h2>Registration Request Queue</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Request</th>
+                  <th>Program</th>
+                  <th>Participant</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="reg-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Village Desk Parks &amp; Recreation Lite (Apache 2.0) — Built by <a href="https://agints.com" target="_blank" rel="noopener">agints.</a></span>
+    <span>No payment processing or financial ledger included in Lite</span>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

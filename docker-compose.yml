@@ -1,0 +1,16 @@
+services:
+  village-desk-parks-recreation-lite:
+    build: .
+    ports:
+      - "3002:3002"
+    environment:
+      - PORT=3002
+      - DB_PATH=/app/data/parks-recreation.db
+    volumes:
+      - parks_recreation_data:/app/data
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  parks_recreation_data:

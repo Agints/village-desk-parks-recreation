@@ -1,0 +1,19 @@
+{
+  "name": "village-desk-parks-recreation-lite",
+  "version": "1.0.0",
+  "description": "Village Desk Parks & Recreation Lite: Open-Source Program Catalog & Facility Calendar (Apache 2.0)",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test test/smoke.test.js"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "license": "Apache-2.0",
+  "author": "GESHA LLC (d/b/a Agints.com)",
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}
